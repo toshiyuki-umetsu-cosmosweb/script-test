@@ -1,0 +1,5 @@
+﻿-- これはコメント
+--  X, Y, Msg is defined at C# code.
+print(Msg)
+
+return X + Y

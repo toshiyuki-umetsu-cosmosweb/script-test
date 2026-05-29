@@ -1,0 +1,11 @@
+﻿import clr
+
+# Import System.Console 
+clr.AddReference("System.Console")
+import System.Console
+
+# Print Hoge by System.Console.
+System.Console.WriteLine("Hoge")
+
+# 標準出力はリダイレクトしているので、これも同じところに出力される。
+print("ほげほげ")
