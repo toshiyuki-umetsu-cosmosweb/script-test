@@ -1,0 +1,29 @@
+﻿// log()は値として定義して渡している
+
+function foo(msg) {
+    log(msg);
+}
+// Msgも同じく値として外部から渡している。
+foo(Msg);
+
+// スクリプトの外部から渡したオブジェクト
+log("X=" + X);
+log("Y=" + Y);
+log("Msg=" + Msg);
+
+// 自前定義のクラス
+if (PassObject != null)
+{
+    // 2回目以降の呼び出しだと、後述の処理でPassObjectがnullになるので
+    // ここには来ない。
+    log(PassObject);
+    PassObject.Print();
+}
+
+// 外部のアセンブリを使うには、 importNamespaceするらしいが、
+// EngineにAllowClr()してないやつは使えない。
+// importNamespace("ScriptTest"); // エラーになる。
+//PassObject = new ScriptTest.Common.SampleObjectToPass("created at script.");
+PassObject = null;
+
+return X + Y;

@@ -18,6 +18,13 @@ namespace ScriptTest.MoonSharp
             {
                 ScriptProcessor = new MoonSharpScriptProcessor()
             };
+            window.Closed += (s, e) =>
+            {
+                if (window.ScriptProcessor is MoonSharpScriptProcessor processor)
+                {
+                    processor.Dispose();
+                }
+            };
             window.Show();
         }
     }

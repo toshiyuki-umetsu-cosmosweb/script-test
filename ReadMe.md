@@ -70,3 +70,21 @@ MoonSharp (Lua) を試したプロジェクト。
   公式リファレンス  
   [https://www.lua.org/manual/5.4/](https://www.lua.org/manual/5.4/)
 * Msg.ToString()を呼び出すとエラーになる。オブジェクトは渡せないか、C#のstringは文字列に変換されてまうのかも。
+
+## ScriptTest.Jint
+
+Jint (JavaScript) を試したプロジェクト。
+
+* 初回のインスタンス作成時のみ750ミリ秒ちょっとかかる。
+  以降は空のスクリプトであれば1msec以下で返ってくる。
+* logとかの標準関数はなさそう。公式サンプルでは、
+  自前でlogをConsole.WriteLineにディスパッチする関数を定義して渡している。
+* Execute()とEvaluate()の2種類のインターフェースがある。  
+  Execute()はチェイン構造で呼び出すためのインターフェイスで、
+  Evaluate()は結果を返すやつ。
+  ソースを見たところ、Evaluate()はExecute()を呼び出し、
+  返ってきたEngineのインスタンスの_completionValueを返している。
+  _completionValueはprivateなフィールドなので、結果を使うような処理の場合、
+  Evaluate()を呼び出すことになりそう。
+* AllowClr()で許可されたアセンブリのみアクセスできるみたい。
+

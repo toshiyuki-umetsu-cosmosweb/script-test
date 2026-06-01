@@ -1,1 +1,27 @@
-﻿Console.WriteLine("Hello, World!");
+﻿// スペシャルなアセンブリを読み出す場合は、
+// #r でアセンブリ指定してから使う。
+#r "ScriptTest.Common.dll"
+
+// using宣言
+using ScriptTest.Common;
+
+// 外部から渡されたオブジェクトを表示
+Console.WriteLine($"X: {X}");
+Console.WriteLine($"Y: {Y}");
+Console.WriteLine($"Msg: {Msg}");
+
+// Console.WriteLineのテスト
+Console.WriteLine("Hello, World!");
+
+// 外部から渡された(型不明な)オブジェクトにもアクセスできる。
+Console.WriteLine($"{PassObject.Name}");
+PassObject.Print(); // PassObjectも呼び出せる。
+
+// やりたい放題だ。セキュリティをちゃんと考えないとやばい。
+// グローバル変数は書きかえられるようだ。
+PassObject = new ScriptTest.Common.SampleObjectToPass("created at script.");
+
+Log("Log呼び出し");
+
+X++;
+return X + Y;

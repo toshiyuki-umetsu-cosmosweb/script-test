@@ -18,6 +18,13 @@ namespace ScriptTest.IronPython3
                 Title = "ScriptTest(IronPython)",
                 ScriptProcessor = new IronPythonScriptProcessor()
             };
+            window.Closed += (s, e) =>
+            {
+                if (window.ScriptProcessor is IronPythonScriptProcessor processor)
+                {
+                    processor.Dispose();
+                }
+            };
 
             window.Show();
         }

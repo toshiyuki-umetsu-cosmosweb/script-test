@@ -7,5 +7,23 @@ import System.Console
 # Print Hoge by System.Console.
 System.Console.WriteLine("Hoge")
 
+# 渡された変数へのアクセス
+print(f"X={X}")
+print(f"Y={Y}")
+print(f"Msg={Msg}")
+
+Log("渡された関数の呼び出し")
+
+# 渡された外部定義オブジェクトのメソッド呼び出し
+PassObject.Print()
+
+# 外部のアセンブリを使うには
+clr.AddReference("ScriptTest.Common")
+import ScriptTest.Common
+# グローバル変数を書きかえる
+PassObject = ScriptTest.Common.SampleObjectToPass("created at script.");
+
 # 標準出力はリダイレクトしているので、これも同じところに出力される。
 print("ほげほげ")
+
+# return X + Y;

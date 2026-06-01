@@ -1,5 +1,21 @@
 ﻿-- これはコメント
+-- print_valは外部で定義したデバッグ用関数。
 --  X, Y, Msg is defined at C# code.
-print(Msg)
+print_val("X", X)
+print_val("Y", Y)
+print_val("Msg", Msg)
+
+
+-- 登録しておけばGlobalメンバーは呼び出せる。
+if (PassObject != nil) then
+    -- 独自型を使う場合、スクリプトエンジン側で型を登録していないとエラーになる。
+    print_val("PassObject", PassObject)
+    PassObject.Print()
+    PassObject = nil
+    print("Set PassObject to nil.")
+else
+    print("PassObject is nil.")
+end
+
 
 return X + Y

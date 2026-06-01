@@ -37,17 +37,7 @@ namespace ScriptTest.CSharp
         {
             if (scriptState is null)
             {
-                // スクリプトに渡すオブジェクトはクラスを定義して渡す．．．みたい。
-                // Dictionaryとかは使えないのだろうか。
-                var globals = new ScriptGlobals()
-                {
-                    X = 1,
-                    Y = 2,
-                    Msg = "Hello world!"
-                };
-                var t = CSharpScript.RunAsync("using System;", globals: globals);
-                t.Wait();
-                scriptState = t.Result;
+                scriptState = CreateScriptInstance();
             }
 
             var task = scriptState.ContinueWithAsync(script);
@@ -61,11 +51,40 @@ namespace ScriptTest.CSharp
             {
                 throw scriptState.Exception;
             }
-            var ret = scriptState.ReturnValue?.ToString() ?? null;
+
+            // 結果は task.Result 経由で取得する。
+            var ret = task.Result.ReturnValue?.ToString() ?? null;
             if (!string.IsNullOrEmpty(ret))
             {
                 Console.WriteLine(ret);
             }
+        }
+
+        private ScriptState<object> CreateScriptInstance()
+        {
+            // スクリプトに渡すオブジェクトはクラスを定義して渡す．．．みたい。
+            // Dictionaryとかは使えないみたい。
+#if true
+            var globals = new ScriptGlobals()
+            {
+                X = 1,
+                Y = 2,
+                Msg = "Hello world!"
+            };
+#else
+                // 以下はダメ。このやり方では渡せない。
+                var globals = new Dictionary<string, object>()
+                {
+                    ["X"] = 1,
+                    ["Y"] = 2,
+                    ["Msg"] = "Hello world!"
+                };
+#endif
+            var options = ScriptOptions.Default
+                .AddImports(new[] { "System" });
+            var t = CSharpScript.RunAsync("", options, globals);
+            t.Wait();
+            return t.Result;
         }
 
         /// <summary>
@@ -75,7 +94,5 @@ namespace ScriptTest.CSharp
         {
             scriptState = null;
         }
-
-
     }
 }

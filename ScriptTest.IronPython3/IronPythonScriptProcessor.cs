@@ -65,6 +65,9 @@ namespace ScriptTest.IronPython3
                 scope.SetVariable("X", 1);
                 scope.SetVariable("Y", 3);
                 scope.SetVariable("Msg", "Hello world!");
+                scope.SetVariable("Log", new Action<string>(Console.WriteLine));
+                scope.SetVariable("PassObject",
+                    new ScriptTest.Common.SampleObjectToPass("Created in out of script."));
             }
 
             engine.Execute(script, scope);

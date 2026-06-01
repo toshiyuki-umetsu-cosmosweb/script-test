@@ -5,6 +5,7 @@
   <Project Path="ScriptTest.Common/ScriptTest.Common.csproj" />
   <Project Path="ScriptTest.CSharp/ScriptTest.CSharp.csproj" />
   <Project Path="ScriptTest.IronPython3/ScriptTest.IronPython3.csproj" Id="9a81c733-e4e5-41a9-825b-a9aa82cc6f48" />
+  <Project Path="ScriptTest.Jint/ScriptTest.Jint.csproj" Id="c4425f30-24b0-4d3e-a030-537a14e57aca" />
   <Project Path="ScriptTest.MoonSharp/ScriptTest.MoonSharp.csproj" Id="6a058154-4746-487b-af08-6f2375150276" />
   <Project Path="ScriptTestNone/ScriptTestNone.csproj" />
 </Solution>

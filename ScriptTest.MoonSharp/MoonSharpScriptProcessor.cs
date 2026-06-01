@@ -59,6 +59,20 @@ namespace ScriptTest.MoonSharp
                 scriptInstance.Globals["X"] = 1;
                 scriptInstance.Globals["Y"] = 2;
                 scriptInstance.Globals["Msg"] = "Hello World!";
+                scriptInstance.Globals["log"] = new Action<string>(Console.WriteLine);
+                scriptInstance.Globals["print_val"]
+                    = new Action<string, object>((name, obj)
+                    => Console.WriteLine($"{name}={obj}"));
+
+                // スクリプトに渡せるようにするには、
+                // 予めアクセス可能な型を登録しておく必要がある。面倒だけど、セキュアでGood！
+                UserData.RegisterType<ScriptTest.Common.SampleObjectToPass>();
+
+                // DynValueのインスタンスを作ってから設定する。
+                var obj = UserData.Create(
+                    new ScriptTest.Common.SampleObjectToPass(
+                        "Created at out of script."));
+                scriptInstance.Globals.Set("PassObject", obj);
             }
 
             var res = scriptInstance.DoString(script);
